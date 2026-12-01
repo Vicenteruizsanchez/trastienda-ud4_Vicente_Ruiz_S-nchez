@@ -1,3 +1,10 @@
+/* 1. Reset universal del modelo de caja */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
@@ -24,6 +31,7 @@
   --color-accent-oklch: oklch(75% 0.18 55);
 
   --bg-page: var(--color-neutral-100);
+  --bg-surface: #ffffff;
   --bg-card: var(--color-neutral-50);
   --bg-highlight: var(--color-primary-50);
   --text-main: var(--color-neutral-900);
@@ -39,13 +47,16 @@
   --text-sm:   0.875rem;
   --text-base: 1rem;
   --text-lg:   1.125rem;
-  --text-xl:   1.25rem; 
-  --text-2xl:  1.5rem;  
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
   --text-3xl:  1.875rem;
 }
 
-
+/* 2. Contenedor de la app móvil */
 body {
+  max-width: 393px;
+  margin-inline: auto;
+  padding-inline: 16px;
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -78,7 +89,7 @@ p {
 }
 
 header {
-  background-color: var(--bg-card);
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -98,7 +109,7 @@ a {
 }
 
 nav {
-  background-color: var(--bg-card);
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
   font-size: var(--text-sm);
 
@@ -129,10 +140,14 @@ nav {
   }
 }
 
-article.card {
-  background-color: var(--bg-card);
+/* 3 y 4. Maquetación de la tarjeta y botón accesible */
+article.card,
+.card {
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
+  padding: 1rem;
+  margin-block-end: 1rem;
   color: var(--text-main);
 
   h3 {
@@ -161,8 +176,10 @@ article.card {
   }
 
   button {
+    display: inline-block;
+    padding: 0.75rem 1rem;
     background-color: var(--brand);
-    color: var(--bg-card);
+    color: var(--bg-surface);
     border: 1px solid var(--brand);
     border-radius: 4px;
     font-family: var(--font-body);
