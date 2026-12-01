@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UD4-Vicente</title>
+  <title>La Trastienda · Inicio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
@@ -28,7 +28,6 @@
     </button>
   </header>
 
-  <!-- 4. Menú lateral (Drawer) con popover -->
   <aside id="menu-drawer" popover class="drawer" aria-label="Menú de categorías">
     <button type="button" aria-label="Cerrar menú" popovertarget="menu-drawer" popovertargetaction="hide">✕</button>
     <h2>Categorías</h2>
@@ -45,23 +44,44 @@
 
     <section>
       <h2>Novedades</h2>
+
       <article class="card">
         <span class="badge">Novedad</span>
         <img class="card-cover" src="img/la-paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa">
         <h3><a href="detalle.html">La paciente silenciosa</a></h3>
         <p>Alex Michaelides</p>
         <p>19,90 €</p>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+      </article>
+
+      <article class="card">
+        <span class="badge"></span>
+        <img class="card-cover" src="img/la-chica-de-nieve.jpg" alt="Portada de La chica de nieve">
+        <h3><a href="detalle.html">La chica de nieve</a></h3>
+        <p>Javier Castillo</p>
+        <p>18,90 €</p>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
 
     <section>
       <h2>Recomendados</h2>
+
       <article class="card">
-        <span class="badge"></span>
+        <span class="badge">Top ventas</span>
         <img class="card-cover" src="img/el-silencio-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca">
         <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p>Eva García Sáenz de Urturi</p>
         <p>20,90 €</p>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+      </article>
+
+      <article class="card">
+        <span class="badge"></span>
+        <img class="card-cover" src="img/reina-roja.jpg" alt="Portada de Reina Roja">
+        <h3><a href="detalle.html">Reina Roja</a></h3>
+        <p>Juan Gómez-Jurado</p>
+        <p>21,90 €</p>
         <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
@@ -76,7 +96,6 @@
     </ul>
   </nav>
 
-  <!-- 5. Ventana modal nativa con <dialog> -->
   <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
     <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
     <p>El libro se ha guardado correctamente en tu pedido.</p>
