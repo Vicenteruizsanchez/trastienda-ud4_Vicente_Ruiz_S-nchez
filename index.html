@@ -19,7 +19,7 @@
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </button>
-    <button type="button" aria-label="Abrir menú">
+    <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -27,6 +27,18 @@
       </svg>
     </button>
   </header>
+
+  <!-- 4. Menú lateral (Drawer) con popover -->
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú de categorías">
+    <button type="button" aria-label="Cerrar menú" popovertarget="menu-drawer" popovertargetaction="hide">✕</button>
+    <h2>Categorías</h2>
+    <ul>
+      <li><a href="index.html">Novela negra y thriller</a></li>
+      <li><a href="explorar.html">Ciencia ficción</a></li>
+      <li><a href="explorar.html">Fantasía</a></li>
+      <li><a href="carrito.html">Mi cesta</a></li>
+    </ul>
+  </aside>
 
   <main>
     <h1>Novela negra y thriller</h1>
@@ -50,7 +62,7 @@
         <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p>Eva García Sáenz de Urturi</p>
         <p>20,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
   </main>
@@ -63,5 +75,15 @@
       <li><a href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <!-- 5. Ventana modal nativa con <dialog> -->
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado correctamente en tu pedido.</p>
+    <a href="carrito.html">Ver cesta</a>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 </body>
 </html>
